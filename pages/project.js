@@ -1,6 +1,54 @@
 // 项目详情（中英双语）
 const projectData = [
     {
+        id: 13,
+        titleZh: "《The Shadow》双人手影交互游戏",
+        titleEn: "The Shadow — A Cooperative Hand Shadow Game",
+        thumb: "images/the-shadow.jpg",
+        type: "detail",
+        alt: "《The Shadow》海报，两只手在粒子背景前靠近 | Two hands reaching toward each other against a field of particles",
+        content: `
+      <div class="bilingual-block">
+        <p class="lang-zh">2026.11 – 2026.12 · KTH 高级图形与交互课程小组项目</p>
+        <p class="lang-en">Nov–Dec 2026 · Team project for Advanced Graphics and Interaction at KTH</p>
+      </div>
+      <div class="bilingual-block">
+        <p class="lang-zh">两个人各伸出一只手，把手影拼成投影里的目标形状。保持 2 秒，就能进入下一题。</p>
+        <p class="lang-en">Each player uses one hand to form part of the projected shape. Hold the shape together for two seconds to reveal the next challenge.</p>
+      </div>
+      <div class="bilingual-block">
+        <p class="lang-zh">两只手的影子重叠时，怎么知道彼此的手离得有多近？我们用 RGB 相机识别手影，用深度相机追踪双手的距离。手靠近或分开时，投影中的粒子会变色。玩家不用佩戴设备，也不用真的碰到对方。</p>
+        <p class="lang-en">When the shadows overlap, how close are the players’ hands? An RGB camera detects the shadows while a depth camera tracks the distance between hands. Projected particles change color as the hands move closer or farther apart, giving players feedback without physical contact or wearable sensors.</p>
+      </div>
+      <div class="bilingual-block">
+        <p class="lang-zh">我和队友一起开发了手影匹配功能。我负责把识别出的手影实时显示在 Godot 中，实现标记板校准，让操作者能在实时预览中调整检测区域。我还过滤了小面积阴影，并将粒子画面与投影边界对齐。</p>
+        <p class="lang-en">I worked with a teammate on shadow matching and brought the detected silhouettes into Godot in real time. I implemented camera calibration with a marker board, added controls for adjusting the detection area in the live preview, filtered out small shadows and aligned the particle field with the projection edges.</p>
+      </div>
+    `,
+    },
+    {
+        id: 12,
+        titleZh: "从城市漫步到分享音乐｜音乐 App 交互设计",
+        titleEn: "From City Streets to Shared Songs",
+        thumb: "images/shared-songs.png",
+        type: "detail",
+        alt: "选择场景、播放歌曲和上滑探索的界面 | Scene selection, playback and swipe-up exploration",
+        content: `
+      <div class="bilingual-block">
+        <p class="lang-zh">2026.09 – 2026.11 · KTH DM2630 课程小组项目</p>
+        <p class="lang-en">Sep–Nov 2026 · Team interaction design project for KTH DM2630</p>
+      </div>
+      <div class="bilingual-block">
+        <p class="lang-zh">我们把 Rider Spoke 中探索城市、偶遇陌生人故事的体验带到听歌里。听众可以按场景选歌，听到某句歌词时读到别人留下的感受，也可以把自己的故事留在那一句。</p>
+        <p class="lang-en">We translated the experience of discovering strangers’ stories around the city in Rider Spoke into a music app. Listeners choose a setting, discover a song and find notes left by others on a particular lyric. They can leave their own story on that line, too.</p>
+      </div>
+      <div class="bilingual-block">
+        <p class="lang-zh">我参与设计了场景选择、持续播放、上滑探索和歌词留言的流程。我们先用低保真线框图梳理操作步骤，再用 Figma 绘制高保真界面，展示听众如何一边听歌，一边探索新的场景。</p>
+        <p class="lang-en">I helped design scene selection, continuous playback, swipe-up exploration and notes attached to lyrics. We mapped the steps in low-fidelity wireframes, then built high-fidelity screens in Figma to show how listeners could explore new settings while the music kept playing.</p>
+      </div>
+    `,
+    },
+    {
         id: 11,
         titleZh: "《The Ghost》博物馆多模态交互展项",
         titleEn: "The Ghost — Museum Multimodal Interactive Exhibit",
@@ -265,10 +313,8 @@ window.renderProject = function () {
         } else {
             media = `<iframe src="${p.url}" width="100%" height="400" frameborder="0"></iframe>`;
         }
-    } else if (p.type === "web") {
-        media = `<img src="${p.thumb}" class="project-image" onerror="this.src='https://picsum.photos/800/450?random=${id}'">`;
     } else {
-        media = `<img src="${p.thumb}" class="project-image" onerror="this.src='https://picsum.photos/800/450?random=${id}'">`;
+        media = `<img src="${p.thumb}" class="project-image" alt="${p.alt || p.titleEn}" onerror="this.src='https://picsum.photos/800/450?random=${id}'">`;
     }
 
     if (p.link) {

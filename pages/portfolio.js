@@ -1,6 +1,22 @@
 // 作品集列表（中英双语）
 const projects = [
     {
+        id: 13,
+        titleZh: "《The Shadow》双人手影交互游戏",
+        titleEn: "The Shadow — A Cooperative Hand Shadow Game",
+        thumb: "images/the-shadow.jpg",
+        techZh: "Godot、RGB 相机、深度相机",
+        techEn: "Godot, RGB and depth cameras",
+    },
+    {
+        id: 12,
+        titleZh: "从城市漫步到分享音乐｜音乐 App 交互设计",
+        titleEn: "From City Streets to Shared Songs",
+        thumb: "images/shared-songs.png",
+        techZh: "Figma、线框图、高保真原型",
+        techEn: "Figma, wireframes, high-fidelity UI",
+    },
+    {
         id: 11,
         titleZh: "《The Ghost》博物馆多模态交互展项",
         titleEn: "The Ghost — Museum Multimodal Interactive Exhibit",

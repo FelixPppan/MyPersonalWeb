@@ -19,8 +19,8 @@ window.renderExperience = function () {
         <p class="lang-en">Independently closed the loop from gameplay concept to launch and operations, using AI tools to rapidly generate game assets, prototype gameplay and assist with testing.</p>
       </div>
       <div class="bilingual-block">
-        <p class="lang-zh">以敏捷方式快速迭代，大幅提升开发效率。</p>
-        <p class="lang-en">Iterated in an agile way, greatly improving development efficiency.</p>
+        <p class="lang-zh">我曾在几天内完成并上线一款小游戏。实习期间发布的作品中，有一款达到 10 万次游玩。</p>
+        <p class="lang-en">I built and launched a mini-game in a few days. One of the games I released during the internship reached 100,000 plays.</p>
       </div>
     </div>
 

@@ -483,3 +483,21 @@ html.cursor-off,
 html.cursor-off * {
     cursor: auto !important;
 }
+
+/* Keep the poster readable on the detail page and the full UI flow visible in the grid. */
+.project-image[src="images/the-shadow.jpg"] {
+    display: block;
+    max-height: 65vh;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.portfolio-item img[src="images/shared-songs.png"] {
+    object-fit: contain;
+    background: white;
+}
+
+.portfolio-item img[src="images/the-shadow.jpg"] {
+    object-position: center 38%;
+}
