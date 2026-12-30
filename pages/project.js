@@ -1,6 +1,20 @@
 // 项目详情（中英双语）
 const projectData = [
     {
+        ...projects.find(project => project.id === 14),
+        type: "pdf",
+        file: "portfolios/mist",
+        // Width and heights reserve space for each page before it loads.
+        width: 1845,
+        heights: [1208, 1464, 1464, 1368, 1208, 1208, 1464, 1520, 1368, 1368, 1368, 1368, 1368, 1520, 1368, 1208],
+        content: `
+      <div class="bilingual-block">
+        <p class="lang-zh">浓雾逼近时，是再搜一间屋子，还是带着物资撤离？这份设计围绕玩家做决定时需要的信息，展示从战前配置、地图导航、物资搜索到撤离结算的完整流程，以及触屏、键鼠和手柄的操作适配。</p>
+        <p class="lang-en">As the fog closes in, do you search one more room or extract with what you have? This case study follows the information players need from loadout selection and navigation to looting and extraction, with controls for touchscreens, mouse and keyboard, and gamepads.</p>
+      </div>
+    `,
+    },
+    {
         id: 13,
         titleZh: "《The Shadow》双人手影交互游戏",
         titleEn: "The Shadow — A Cooperative Hand Shadow Game",
@@ -27,12 +41,13 @@ const projectData = [
     `,
     },
     {
-        id: 12,
-        titleZh: "从城市漫步到分享音乐｜音乐 App 交互设计",
-        titleEn: "From City Streets to Shared Songs",
-        thumb: "images/shared-songs.png",
-        type: "detail",
-        alt: "选择场景、播放歌曲和上滑探索的界面 | Scene selection, playback and swipe-up exploration",
+        ...projects.find(project => project.id === 12),
+        type: "pdf",
+        file: "portfolios/music",
+        // The original PDF is one continuous page, rendered in eight seamless strips.
+        continuous: true,
+        width: 1920,
+        heights: Array(8).fill(1977),
         content: `
       <div class="bilingual-block">
         <p class="lang-zh">2026.09 – 2026.11 · KTH DM2630 课程小组项目</p>
@@ -296,10 +311,39 @@ const projectData = [
     },
 ];
 
+function renderPdfPortfolio(p) {
+    const pdf = p.file + ".pdf";
+    const previews = p.heights.map((height, i) => {
+        const label = p.continuous ? "Section" : "Page";
+        return `<img src="${p.file}/${i + 1}.jpg" width="${p.width}" height="${height}"
+            loading="${i ? "lazy" : "eager"}" decoding="async"
+            alt="${p.titleEn} — ${label} ${i + 1} / ${p.heights.length}">`;
+    }).join("");
+
+    return `
+    <div class="card">
+      <h2 class="project-title">
+        <span class="project-title-zh">${p.titleZh}</span>
+        <span class="project-title-en">${p.titleEn}</span>
+      </h2>
+      <div class="project-content">${p.content}</div>
+      <a class="btn" href="${pdf}" target="_blank" rel="noopener">打开原版 PDF | Open PDF</a>
+      <a class="btn" href="${pdf}" download="${p.titleZh}.pdf">下载 | Download</a>
+    </div>
+    <div class="pdf-preview ${p.continuous ? "continuous" : ""}">${previews}</div>
+    <a class="btn btn-back" href="#/portfolio">← 返回作品集 | Back to Portfolio</a>`;
+}
+
 window.renderProject = function () {
     const match = location.hash.match(/id=(\d+)/);
     const id = match ? parseInt(match[1]) : 10;
     const p = projectData.find(x => x.id === id);
+
+    if (p.type === "pdf") {
+        document.getElementById("content").innerHTML = renderPdfPortfolio(p);
+        window.scrollTo(0, 0);
+        return;
+    }
 
     let media = "";
     let actionBtn = "";

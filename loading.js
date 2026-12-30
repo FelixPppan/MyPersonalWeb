@@ -53,7 +53,7 @@
      */
     const RULES = {
         img: {
-            pending: (el) => !el.complete,
+            pending: (el) => el.loading !== "lazy" && !el.complete,
             events: ["load", "error"],
         },
         video: {

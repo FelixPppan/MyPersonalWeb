@@ -1,6 +1,14 @@
 // 作品集列表（中英双语）
 const projects = [
     {
+        id: 14,
+        titleZh: "《雾境勘探》PVE 搜索撤离交互设计",
+        titleEn: "Mist Expedition — PvE Extraction UX",
+        thumb: "portfolios/mist/cover.jpg",
+        techZh: "交互流程、局内 HUD、多端适配 · PDF 16 页",
+        techEn: "Player flow, HUD and cross-platform controls",
+    },
+    {
         id: 13,
         titleZh: "《The Shadow》双人手影交互游戏",
         titleEn: "The Shadow — A Cooperative Hand Shadow Game",
@@ -10,10 +18,10 @@ const projects = [
     },
     {
         id: 12,
-        titleZh: "从城市漫步到分享音乐｜音乐 App 交互设计",
-        titleEn: "From City Streets to Shared Songs",
-        thumb: "images/shared-songs.png",
-        techZh: "Figma、线框图、高保真原型",
+        titleZh: "音乐漫步与共鸣｜音乐 App 交互设计",
+        titleEn: "Music Wandering and Resonance",
+        thumb: "portfolios/music/cover.jpg",
+        techZh: "Figma、线框图、高保真原型 · PDF 长卷",
         techEn: "Figma, wireframes, high-fidelity UI",
     },
     {
