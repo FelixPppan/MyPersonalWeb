@@ -312,7 +312,6 @@ const projectData = [
 ];
 
 function renderPdfPortfolio(p) {
-    const pdf = p.file + ".pdf";
     const previews = p.heights.map((height, i) => {
         const label = p.continuous ? "Section" : "Page";
         return `<img src="${p.file}/${i + 1}.jpg" width="${p.width}" height="${height}"
@@ -327,8 +326,6 @@ function renderPdfPortfolio(p) {
         <span class="project-title-en">${p.titleEn}</span>
       </h2>
       <div class="project-content">${p.content}</div>
-      <a class="btn" href="${pdf}" target="_blank" rel="noopener">打开原版 PDF | Open PDF</a>
-      <a class="btn" href="${pdf}" download="${p.titleZh}.pdf">下载 | Download</a>
     </div>
     <div class="pdf-preview ${p.continuous ? "continuous" : ""}">${previews}</div>
     <a class="btn btn-back" href="#/portfolio">← 返回作品集 | Back to Portfolio</a>`;
